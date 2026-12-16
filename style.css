@@ -8,6 +8,7 @@
   --text-color-alt: #666;
   --background-color: #fff;
   --background-color-alt: #eee;
+  --award-color: #b8860b;
 
   --font-weight-normal: 400;
   --font-weight-medium: 400;
@@ -26,6 +27,7 @@
   --text-color-alt: #aaa;
   --background-color: #000;
   --background-color-alt: #111;
+  --award-color: #f2c14e;
 }
 
 @font-face {
@@ -474,6 +476,14 @@ label input {
   margin-top: 0.15rem;
   font-size: 0.85em;
   color: var(--text-color-alt);
+}
+
+.publication-award {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85em;
+  font-weight: var(--font-weight-bold);
+  color: var(--award-color);
 }
 
 .inline-links {
