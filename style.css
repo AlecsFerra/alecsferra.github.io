@@ -653,3 +653,7 @@ label input {
   .bg, .bg > i { animation: none; }
   .bg > i { opacity: 0.6; }
 }
+
+@supports (-moz-appearance: none) {
+  .bg { animation: none; }
+}
