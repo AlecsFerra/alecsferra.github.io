@@ -6,8 +6,6 @@ function updateTheme(theme) {
     html.dataset.theme = theme;
 
     if (toggle) {
-      toggle.querySelector("img").src = theme === "dark" ? "images/sun.png" : "images/moon.png";
-      toggle.querySelector("img").alt = theme === "dark" ? "Light mode" : "Dark mode";
       toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
     }
 }

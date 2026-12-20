@@ -21,6 +21,11 @@
 
     <link rel="canonical" href="https://alecsferra.github.io/" />
     <link rel="icon" href="images/favicon.png" />
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
     <link rel="stylesheet" href="./style.css" />
 
     <link
@@ -100,14 +105,7 @@
           <a href="docs/cv.pdf" target="_blank">Curriculum Vitae</a>
         </span>
         <button id="theme-toggle" type="button" aria-label="Toggle theme">
-          <img
-            src="images/moon.png"
-            alt="Theme icon"
-            width="24"
-            height="24"
-            loading="lazy"
-            decoding="async"
-          />
+          <span aria-hidden="true">◐</span>
         </button>
       </header>
       <section>
