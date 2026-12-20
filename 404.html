@@ -7,9 +7,6 @@
 
   <title>Alessio Ferrarini – Not Found</title>
   <link rel="icon" href="/images/favicon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet" />
   <script>
     document.documentElement.dataset.theme =
       localStorage.getItem("theme") ||
@@ -19,34 +16,63 @@
 
   <script src="/theme.js" defer></script>
   <style>
-    * {
-      box-sizing: border-box;
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    body {
-      margin: 0;
-      padding: 0;
-      height: 100vh;
-      overflow: hidden; /* prevents scrollbars */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
+    .err {
+      font-weight: var(--font-weight-bold);
     }
-    .centered {
+
+    .goal {
       margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      flex-direction: column;
+      padding: var(--line-height) 2ch;
+      border: var(--border-thickness) solid var(--text-color);
+      background: var(--background-color);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .try {
+      margin-top: var(--line-height);
+    }
+
+    .try a {
+      text-decoration: none;
+    }
+
+    .try a:hover {
+      text-decoration: underline;
+    }
+
+    .rule {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
     }
   </style>
 </head>
 
 <body>
-  <div class="centered">
-    <img src="/images/404.png" alt="404 Not Found" />
-    <a href="/" class="button">Go back to the homepage</a>
-  </div>
+  <main>
+    <h1>404 : ⊥</h1>
+    <pre class="goal"><span class="err">error: unsolved goals</span>
+path : { s : String | s ∉ Site }
+h : path = "<span class="path">this URL</span>"
+<span class="rule">————————————————————————————————————————</span>⊢ path ∈ Site</pre>
+    <p class="try">Try this: <a href="/" aria-label="Go back to the homepage">exact "/"</a></p>
+  </main>
   <div class="bg"><i></i><i></i><i></i><i></i></div>
+  <script>
+    let path = location.pathname;
+    try { path = decodeURIComponent(path); } catch (e) {}
+    for (const el of document.querySelectorAll(".path")) {
+      el.textContent = path;
+    }
+  </script>
 </body>
+
+</html>
